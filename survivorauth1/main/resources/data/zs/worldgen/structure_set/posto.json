@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "zs:posto",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 8,
+    "salt": 71047,
+    "exclusion_zone": {
+      "other_set": "zs:cidade",
+      "chunk_count": 5
+    }
+  }
+}

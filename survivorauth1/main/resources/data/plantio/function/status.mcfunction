@@ -1,0 +1,16 @@
+scoreboard players operation #p pl_tmp = @s pl_agua
+scoreboard players operation #p pl_tmp *= #100 pl_cfg
+scoreboard players operation #p pl_tmp /= #aguamax pl_cfg
+scoreboard players operation #g pl_tmp = @s pl_idade
+scoreboard players operation #g pl_tmp *= #100 pl_cfg
+scoreboard players operation #g pl_tmp /= #dur pl_cfg
+execute if score @s pl_tipo matches 0 run tellraw @a[tag=pl_ator] [{"text":"Canteiro vazio. ","color":"yellow"},{"text":"Clique com batata, cenoura ou sementes de trigo, beterraba, abóbora ou melancia. Água: ","color":"gray"},{"score":{"name":"#p","objective":"pl_tmp"},"color":"aqua"},{"text":"%","color":"aqua"}]
+execute if score @s pl_tipo matches 1 run tellraw @a[tag=pl_ator] [{"text":"Batata: ","color":"yellow"},{"text":"crescimento ","color":"gray"},{"score":{"name":"#g","objective":"pl_tmp"},"color":"green"},{"text":"%","color":"green"},{"text":"  água ","color":"gray"},{"score":{"name":"#p","objective":"pl_tmp"},"color":"aqua"},{"text":"%","color":"aqua"}]
+execute if score @s pl_tipo matches 2 run tellraw @a[tag=pl_ator] [{"text":"Cenoura: ","color":"yellow"},{"text":"crescimento ","color":"gray"},{"score":{"name":"#g","objective":"pl_tmp"},"color":"green"},{"text":"%","color":"green"},{"text":"  água ","color":"gray"},{"score":{"name":"#p","objective":"pl_tmp"},"color":"aqua"},{"text":"%","color":"aqua"}]
+execute if score @s pl_tipo matches 3 run tellraw @a[tag=pl_ator] [{"text":"Trigo: ","color":"yellow"},{"text":"crescimento ","color":"gray"},{"score":{"name":"#g","objective":"pl_tmp"},"color":"green"},{"text":"%","color":"green"},{"text":"  água ","color":"gray"},{"score":{"name":"#p","objective":"pl_tmp"},"color":"aqua"},{"text":"%","color":"aqua"}]
+execute if score @s pl_tipo matches 4 run tellraw @a[tag=pl_ator] [{"text":"Beterraba: ","color":"yellow"},{"text":"crescimento ","color":"gray"},{"score":{"name":"#g","objective":"pl_tmp"},"color":"green"},{"text":"%","color":"green"},{"text":"  água ","color":"gray"},{"score":{"name":"#p","objective":"pl_tmp"},"color":"aqua"},{"text":"%","color":"aqua"}]
+execute if score @s pl_tipo matches 5 run tellraw @a[tag=pl_ator] [{"text":"Abóbora: ","color":"yellow"},{"text":"crescimento ","color":"gray"},{"score":{"name":"#g","objective":"pl_tmp"},"color":"green"},{"text":"%","color":"green"},{"text":"  água ","color":"gray"},{"score":{"name":"#p","objective":"pl_tmp"},"color":"aqua"},{"text":"%","color":"aqua"}]
+execute if score @s pl_tipo matches 6 run tellraw @a[tag=pl_ator] [{"text":"Melancia: ","color":"yellow"},{"text":"crescimento ","color":"gray"},{"score":{"name":"#g","objective":"pl_tmp"},"color":"green"},{"text":"%","color":"green"},{"text":"  água ","color":"gray"},{"score":{"name":"#p","objective":"pl_tmp"},"color":"aqua"},{"text":"%","color":"aqua"}]
+execute if score @s pl_tipo matches 1.. unless score @s pl_cal matches 1.. run tellraw @a[tag=pl_ator] [{"text":"Sem adubo: a planta não cresce. Use farinha de osso.","color":"red"}]
+execute if score @s pl_tipo matches 1.. unless score @s pl_agua matches 1.. run tellraw @a[tag=pl_ator] [{"text":"Sem água: regue antes que a planta seque.","color":"red"}]
+execute if score @s pl_tipo matches 1.. run function plantio:status_clima

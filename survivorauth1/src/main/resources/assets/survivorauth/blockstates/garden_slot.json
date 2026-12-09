@@ -1,0 +1,620 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "wet": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/garden_slot"
+      }
+    },
+    {
+      "when": {
+        "wet": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/garden_slot_wet"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "0",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "0",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "1",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_1"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "1",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_1_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "2",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_2"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "2",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_2_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "3",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_3"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "3",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_3_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "4",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_4"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "4",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_4_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "5",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "tomato",
+        "stage": "5",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_tomato_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "0",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "0",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "1",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_1"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "1",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_1_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "2",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_2"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "2",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_2_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "3",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_3"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "3",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_3_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "4",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_4"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "4",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_4_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "5",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "pepper",
+        "stage": "5",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pepper_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "0",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "0",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "1",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_1"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "1",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_1_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "2",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_2"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "2",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_2_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "3",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_3"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "3",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_3_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "4",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_4"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "4",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_4_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "5",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "pumpkin",
+        "stage": "5",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_pumpkin_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "0",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "0",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "1",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_1"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "1",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_1_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "2",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_2"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "2",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_2_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "3",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_3"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "3",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_3_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "4",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_4"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "4",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_4_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "5",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "zucchini",
+        "stage": "5",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_zucchini_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "0",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "0",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_0"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "1",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_1"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "1",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_1_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "2",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_2"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "2",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_2_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "3",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_3"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "3",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_3_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "4",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_4"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "4",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_4_pests"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "5",
+        "infested": "false"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_5"
+      }
+    },
+    {
+      "when": {
+        "crop": "potato",
+        "stage": "5",
+        "infested": "true"
+      },
+      "apply": {
+        "model": "survivorauth:block/plant_potato_5"
+      }
+    }
+  ]
+}
