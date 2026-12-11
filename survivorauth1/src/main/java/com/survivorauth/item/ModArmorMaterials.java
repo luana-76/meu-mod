@@ -24,7 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  *   assets/survivorauth/textures/models/armor/<nome>_layer_1.png  (capacete, colete, botas)
  *   assets/survivorauth/textures/models/armor/<nome>_layer_2.png  (calça)
  *
- * Nível (tier): 0 acessório (quase não protege), 1 rara (parecida com ferro), 2 épica (diamante), 3 lendária.
+ * Nível (tier): -1 só visual, 0 acessório (quase não protege), 1 rara (parecida com ferro), 2 épica (diamante), 3 lendária.
  */
 public final class ModArmorMaterials {
     public static final DeferredRegister<ArmorMaterial> MATERIALS =
@@ -40,6 +40,7 @@ public final class ModArmorMaterials {
     private static ArmorMaterial build(String name, int tier) {
         // defesa: capacete, calça, colete, botas, corpo (cavalo)
         int[] d = switch (tier) {
+            case -1 -> new int[] {0, 0, 0, 0, 0}; // só visual (VIP)
             case 0 -> new int[] {1, 1, 1, 1, 1};
             case 1 -> new int[] {2, 5, 6, 2, 9};
             default -> new int[] {3, 6, 8, 3, 11};

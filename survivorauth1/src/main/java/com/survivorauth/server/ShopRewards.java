@@ -22,7 +22,8 @@ public final class ShopRewards {
         if (!ServerConfig.SHOP_GRANTS_ENABLED.get()) return;
 
         ArmorItem item = ModItems.byShopId(shopId);
-        if (item == null) return;                 // só roupas do mod; qualquer outro id é ignorado
+        // só roupas do mod; itens exclusivos de VIP nunca saem pela loja
+        if (item == null || item instanceof com.survivorauth.vip.VipExclusive) return;
         if (carrying(player, item)) return;       // já tem: não duplica
 
         ItemStack stack = new ItemStack(item);

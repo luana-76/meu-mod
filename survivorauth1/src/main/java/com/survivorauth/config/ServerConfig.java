@@ -15,6 +15,13 @@ public final class ServerConfig {
     public static final ModConfigSpec.IntValue LOCKOUT_MINUTES;
     public static final ModConfigSpec.BooleanValue SHOP_GRANTS_ENABLED;
 
+    public static final ModConfigSpec.IntValue VIP_KIT_COOLDOWN_HOURS;
+
+    public static final ModConfigSpec.IntValue SOLDIERS_PER_VILLAGE;
+
+    public static final ModConfigSpec.IntValue TURN_CHANCE;
+    public static final ModConfigSpec.IntValue TURN_DELAY_SECONDS;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
 
@@ -49,6 +56,21 @@ public final class ServerConfig {
                         "ATENÇÃO: o saldo da loja ainda é só do cliente, então o servidor não confere o pagamento.",
                         "Em servidor público deixe false até existir uma carteira no servidor.")
                 .define("shopGrantsEnabled", true);
+
+        VIP_KIT_COOLDOWN_HOURS = b
+                .comment("Horas até o VIP poder resgatar o mesmo item de novo no /vip kit.")
+                .defineInRange("vipKitCooldownHours", 24, 0, 720);
+
+        SOLDIERS_PER_VILLAGE = b
+                .comment("Quantos aldeões soldados cada vila mantém (0 = não aparecem sozinhos).")
+                .defineInRange("soldiersPerVillage", 3, 0, 20);
+
+        TURN_CHANCE = b
+                .comment("Chance (%) de um ataque de zumbi infectar aldeão ou soldado. Morto por zumbi sempre vira.")
+                .defineInRange("villagerInfection.chancePercent", 100, 0, 100);
+        TURN_DELAY_SECONDS = b
+                .comment("Segundos entre a mordida e virar zumbi.")
+                .defineInRange("villagerInfection.delaySeconds", 15, 1, 600);
 
         SPEC = b.build();
     }

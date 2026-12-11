@@ -3,10 +3,13 @@ package com.survivorauth;
 import com.survivorauth.config.ClientConfig;
 import com.survivorauth.config.GardenConfig;
 import com.survivorauth.config.ServerConfig;
+import com.survivorauth.craft.CraftRegistry;
 import com.survivorauth.garden.GardenRegistry;
 import com.survivorauth.item.ModArmorMaterials;
 import com.survivorauth.item.ModItems;
 import com.survivorauth.net.NetworkSetup;
+import com.survivorauth.soldier.SoldierRegistry;
+import com.survivorauth.vip.VipItems;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -36,6 +39,20 @@ public class SurvivorAuth {
         GardenRegistry.ITEMS.register(modBus);
         GardenRegistry.BLOCK_ENTITIES.register(modBus);
         GardenRegistry.TABS.register(modBus);
+
+        // craft evolutivo estilo DayZ (combinar os itens das duas mãos)
+        CraftRegistry.ITEMS.register(modBus);
+        CraftRegistry.TABS.register(modBus);
+
+        // itens exclusivos de VIP (/vip kit)
+        VipItems.ITEMS.register(modBus);
+        VipItems.TABS.register(modBus);
+
+        // aldeões soldados
+        SoldierRegistry.ENTITIES.register(modBus);
+        SoldierRegistry.ITEMS.register(modBus);
+        modBus.addListener(SoldierRegistry::addAttributes);
+        modBus.addListener(SoldierRegistry::addToCreativeTab);
 
         modBus.addListener(NetworkSetup::register);
     }
