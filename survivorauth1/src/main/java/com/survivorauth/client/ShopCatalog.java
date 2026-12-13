@@ -157,7 +157,16 @@ final class ShopCatalog {
             new Item("acc_mascara_oni", "Máscara Oni", "Máscara", Rarity.RARE, Kind.ACCESSORY, 7, -1, 310000L, false, true, 0xFFB81E1E),
             new Item("acc_pala_costas", "Pá nas Costas", "Pá", Rarity.COMMON, Kind.ACCESSORY, 7, -1, 80000L, false, false, 0xFF7A5230),
             new Item("acc_tanque_oxigenio", "Tanque de Oxigênio", "Tanque", Rarity.RARE, Kind.ACCESSORY, 7, -1, 240000L, false, false, 0xFF5A7A9A),
-            new Item("acc_bandagem_pernas", "Bandagem nas Pernas", "Bandagem", Rarity.COMMON, Kind.ACCESSORY, 7, -1, 50000L, false, false, 0xFFE8E4D0));
+            new Item("acc_bandagem_pernas", "Bandagem nas Pernas", "Bandagem", Rarity.COMMON, Kind.ACCESSORY, 7, -1, 50000L, false, false, 0xFFE8E4D0),
+            // roupas de clima: as de frio esquentam, as de calor refrescam (vide zs:clima/roupas)
+            new Item("frio_gorro_la", "Gorro de Lã Grosso", "Gorro", Rarity.RARE, Kind.OUTFIT, 6, -1, 70000L, false, false, 0xFFC4B28E),
+            new Item("frio_casaco_pele", "Casaco de Pele", "Casaco", Rarity.RARE, Kind.OUTFIT, 6, -1, 340000L, false, true, 0xFF68422A),
+            new Item("frio_calca_forrada", "Calças Forradas", "Calça", Rarity.RARE, Kind.OUTFIT, 6, -1, 240000L, false, false, 0xFF5C3C24),
+            new Item("frio_botas_neve", "Botas de Neve", "Botas", Rarity.RARE, Kind.OUTFIT, 6, -1, 130000L, false, false, 0xFF603E26),
+            new Item("calor_chapeu_leve", "Chapéu Leve", "Chapéu", Rarity.COMMON, Kind.OUTFIT, 6, -1, 50000L, false, false, 0xFFD6B054),
+            new Item("calor_tunica_fresca", "Túnica Fresca", "Túnica", Rarity.COMMON, Kind.OUTFIT, 6, -1, 160000L, false, true, 0xFFDED4BE),
+            new Item("calor_calca_leve", "Calças Leves", "Calça", Rarity.COMMON, Kind.OUTFIT, 6, -1, 110000L, false, false, 0xFFDED4BE),
+            new Item("calor_sandalias", "Sandálias", "Sandália", Rarity.COMMON, Kind.OUTFIT, 6, -1, 60000L, false, false, 0xFF704828));
 
     private ShopCatalog() {}
 }

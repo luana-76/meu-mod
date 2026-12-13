@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "survivorauth:block/build/teto_metal_3"
+  }
+}

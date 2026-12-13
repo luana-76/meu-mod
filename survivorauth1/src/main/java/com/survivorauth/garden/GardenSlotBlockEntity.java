@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.survivorauth.config.GardenConfig;
+import com.survivorauth.season.SeasonBridge;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -177,7 +178,7 @@ public class GardenSlotBlockEntity extends BlockEntity {
         if (crop != Crop.NONE && !dead && !spoiled) {
             if (growth < required) {
                 if (water > 0) {
-                    growth += STEP / fertilizerFactor();
+                    growth += STEP * SeasonBridge.gardenFactor(level) / fertilizerFactor();
                     dryTicks = 0;
                     water = Math.max(0, water - WATER_CAPACITY_ML * STEP / (GardenConfig.WATER_DRAIN_MINUTES.get() * 1200.0));
                     rollPests(level);

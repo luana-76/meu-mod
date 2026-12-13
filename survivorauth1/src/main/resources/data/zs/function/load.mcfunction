@@ -39,7 +39,26 @@ scoreboard objectives add zs_corr minecraft.custom:minecraft.sprint_one_cm
 gamerule keepInventory false
 scoreboard objectives add zs_larg trigger
 scoreboard objectives add zs_lw dummy
+# roupas de clima (zs:clima/roupas, zs:quente/subir)
+scoreboard objectives add zs_rfrio dummy
+# ferimentos por parte do corpo (zs:saude/ferida_parte) e /trigger zs_corpo
+scoreboard objectives add zs_braco dummy
+scoreboard objectives add zs_cabeca dummy
+scoreboard objectives add zs_tronco dummy
+scoreboard objectives add zs_corpo trigger
+scoreboard objectives add zs_rquente dummy
+scoreboard objectives add zs_qq dummy
 scoreboard players set #4 zs_tmp 4
 
-# Atmosfera de sobrevivencia: noite permanente com clima normal (ciclo natural)
-function zs:clima/ativar
+# estação do ano (publicada pelo mod: com.survivorauth.season.SeasonBridge): 0 primavera, 1 verão, 2 outono, 3 inverno
+scoreboard objectives add zs_estacao dummy
+
+# Ciclo normal de dia e noite e de clima (a noite permanente, zs:clima/ativar, não roda mais no load).
+# Estas gamerules ficam gravadas no mundo, então religá-las aqui também destrava mundos que já estavam em noite permanente.
+gamerule doDaylightCycle true
+gamerule doWeatherCycle true
+
+# Limite do mapa: 50.000 x 50.000 blocos, centrado em 0 0 (vai de -25000 a 25000 em X e Z).
+# Roda a cada carregamento; para mudar o tamanho depois, edite o número aqui (ou apague estas duas linhas e use /worldborder).
+worldborder center 0 0
+worldborder set 50000

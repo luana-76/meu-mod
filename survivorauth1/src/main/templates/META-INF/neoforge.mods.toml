@@ -25,3 +25,11 @@ config="survivorauth.mixins.json"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+# Carros: o Ultimate Car Mod (de henkelmax) precisa estar no servidor e em todos os clientes.
+[[dependencies.${mod_id}]]
+    modId="car"
+    type="required"
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="BOTH"

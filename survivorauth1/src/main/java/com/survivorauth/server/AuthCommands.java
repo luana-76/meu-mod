@@ -8,6 +8,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import com.survivorauth.admin.AdminAccess;
+import com.survivorauth.admin.AdminPerm;
 import com.survivorauth.net.Team;
 
 public final class AuthCommands {
@@ -68,7 +70,7 @@ public final class AuthCommands {
 
         // Admin: /sauth unregister <nome> | /sauth resetteam <nome> | /sauth logout <jogador>
         dispatcher.register(Commands.literal("sauth")
-                .requires(src -> src.hasPermission(3))
+                .requires(src -> AdminAccess.can(src, AdminPerm.CONTAS))
                 .then(Commands.literal("unregister")
                         .then(Commands.argument("name", StringArgumentType.word())
                                 .executes(ctx -> {

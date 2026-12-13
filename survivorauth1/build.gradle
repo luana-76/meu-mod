@@ -28,6 +28,12 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+
+    // API do Simple Voice Chat (usada em com.survivorauth.voice.TeamVoicePlugin).
+    maven {
+        name = "henkelmax"
+        url = "https://maven.maxhenkel.de/repository/public"
+    }
 }
 
 base {
@@ -116,6 +122,16 @@ configurations {
 }
 
 dependencies {
+    // Ultimate Car Mod (henkelmax): base dos veículos. O jar fica em ./libs na raiz do projeto.
+    // compileOnly: para compilar o código em com.survivorauth.veiculo.
+    // localRuntime: para o runClient/runServer carregarem o mod (não vira dependência de quem usar este mod).
+    compileOnly files("libs/car-neoforge-1.21.1-1.0.46.jar")
+    localRuntime files("libs/car-neoforge-1.21.1-1.0.46.jar")
+
+    // Simple Voice Chat: só a API, para compilar o plugin de voz por time. O mod em si é instalado
+    // à parte no servidor e nos clientes (sem ele, o resto deste mod funciona normalmente).
+    compileOnly "de.maxhenkel.voicechat:voicechat-api:2.5.0"
+
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"

@@ -1,4 +1,5 @@
 scoreboard players set @s zs_sangue 0
+scoreboard players set @s zs_tronco 0
 clear @s minecraft:carrot_on_a_stick[minecraft:custom_data~{zs_curativo:1b}] 1
 effect give @s minecraft:regeneration 5 0 true
 playsound minecraft:entity.experience_orb.pickup player @s ~ ~ ~ 1 1.2

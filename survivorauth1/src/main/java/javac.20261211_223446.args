@@ -1,0 +1,8 @@
+-proc:none
+-d
+/tmp/claude-0/-home-claude/96ed9c7a-4078-5d0b-962a-19f62e7d2b5f/scratchpad/jout
+com/survivorauth/item/ClimateClothes.java
+com/survivorauth/item/ClimateLootSpawner.java
+com/survivorauth/item/ModItems.java
+com/survivorauth/config/ServerConfig.java
+com/survivorauth/client/ShopCatalog.java

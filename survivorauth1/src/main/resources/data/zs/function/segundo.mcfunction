@@ -1,6 +1,7 @@
 function zs:zumbi/horda/protecao
 execute unless entity @s[tag=zs_em_horda] run function zs:sede/tick
 function zs:molhado/tick
+execute unless entity @s[tag=zs_em_horda] run function zs:clima/roupas
 execute unless entity @s[tag=zs_em_horda] run function zs:frio/tick
 execute unless entity @s[tag=zs_em_horda] run function zs:quente/tick
 function zs:saude/sangramento

@@ -174,6 +174,18 @@ public final class ModItems {
         armor("acc_pala_costas", "acc_pala_costas", 0, ArmorItem.Type.CHESTPLATE, Rarity.COMMON);
         armor("acc_tanque_oxigenio", "acc_tanque_oxigenio", 0, ArmorItem.Type.CHESTPLATE, Rarity.RARE);
         armor("acc_bandagem_pernas", "acc_bandagem_pernas", 0, ArmorItem.Type.LEGGINGS, Rarity.COMMON);
+
+        // Roupas de clima (frio e calor). O servidor lê estes ids em zs:clima/roupas (datapack) para
+        // esquentar ou refrescar o jogador, então se mudar um id aqui mude lá também.
+        // Frio: material "frio" (nível 1, mais grossas). Calor: material "calor" (nível 0, leves, quase não protegem).
+        armor(ClimateClothes.COLD_HAT, "frio", 1, ArmorItem.Type.HELMET, Rarity.RARE);
+        armor(ClimateClothes.COLD_COAT, "frio", 1, ArmorItem.Type.CHESTPLATE, Rarity.RARE);
+        armor(ClimateClothes.COLD_PANTS, "frio", 1, ArmorItem.Type.LEGGINGS, Rarity.RARE);
+        armor(ClimateClothes.COLD_BOOTS, "frio", 1, ArmorItem.Type.BOOTS, Rarity.RARE);
+        armor(ClimateClothes.HOT_HAT, "calor", 0, ArmorItem.Type.HELMET, Rarity.COMMON);
+        armor(ClimateClothes.HOT_TUNIC, "calor", 0, ArmorItem.Type.CHESTPLATE, Rarity.COMMON);
+        armor(ClimateClothes.HOT_PANTS, "calor", 0, ArmorItem.Type.LEGGINGS, Rarity.COMMON);
+        armor(ClimateClothes.HOT_SANDALS, "calor", 0, ArmorItem.Type.BOOTS, Rarity.COMMON);
     }
 
     private static void armor(String id, String material, int tier, ArmorItem.Type type, Rarity rarity) {

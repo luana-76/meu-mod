@@ -10,9 +10,12 @@ import java.util.function.Supplier;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -63,14 +66,40 @@ public final class CraftRecipes {
             new CraftRecipe("arco", of(CraftRegistry.TIED_HANDLE, 1), of(CraftRegistry.ROPE, 1),
                     CraftRecipes::improvisedBow, 12),
             new CraftRecipe("lanca_faca", of(CraftRegistry.WOOD_SPEAR, 1), of(CraftRegistry.STONE_KNIFE, 1),
-                    () -> new ItemStack(CraftRegistry.KNIFE_SPEAR.get()), 8));
+                    () -> new ItemStack(CraftRegistry.KNIFE_SPEAR.get()), 8),
+
+            // nível 5 (difícil): armas TaCZ. Cada arma gasta 3 peças raras, que só saem de loot:
+            // cano + mecanismo = conjunto; conjunto + coronha = arma (vazia, sem munição).
+            new CraftRecipe("conjunto_arma", of(CraftRegistry.GUN_BARREL, 1), of(CraftRegistry.GUN_MECHANISM, 1),
+                    () -> new ItemStack(CraftRegistry.GUN_FRAME.get()), 20),
+            new CraftRecipe("ak47", of(CraftRegistry.GUN_FRAME, 1), of(CraftRegistry.STOCK_WOOD, 1),
+                    () -> taczGun("tacz:ak47"), 40),
+            new CraftRecipe("m4a1", of(CraftRegistry.GUN_FRAME, 1), of(CraftRegistry.STOCK_TACTICAL, 1),
+                    () -> taczGun("tacz:m4a1"), 40));
+
+    /**
+     * Arma do TaCZ sem munição (mesmo formato do kit inicial do datapack). Se o TaCZ não estiver instalado
+     * devolve um item vazio, e o craft não é feito (ver CraftEvents.craft).
+     */
+    private static ItemStack taczGun(String gunId) {
+        Item item = BuiltInRegistries.ITEM.get(ResourceLocation.parse("tacz:modern_kinetic_gun"));
+        if (item == Items.AIR) return ItemStack.EMPTY;
+        ItemStack stack = new ItemStack(item);
+        CompoundTag tag = new CompoundTag();
+        tag.putString("GunId", gunId);
+        tag.putString("GunFireMode", "AUTO");
+        tag.putInt("GunCurrentAmmoCount", 0);
+        tag.putByte("HasBulletInBarrel", (byte) 0);
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+        return stack;
+    }
 
     /** A mesma tala que o datapack zs faz na mesa (data/zs/recipe/tala.json). */
     private static ItemStack splint() {
         ItemStack stack = new ItemStack(Items.WARPED_FUNGUS_ON_A_STICK);
         stack.set(DataComponents.CUSTOM_NAME, plain("Tala", ChatFormatting.WHITE));
         stack.set(DataComponents.LORE,
-                new ItemLore(List.of(plain("Clique direito para imobilizar a perna", ChatFormatting.GRAY))));
+                new ItemLore(List.of(plain("Clique direito para imobilizar a perna ou o braço", ChatFormatting.GRAY))));
         CompoundTag tag = new CompoundTag();
         tag.putString("zs_item", "tala");
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));

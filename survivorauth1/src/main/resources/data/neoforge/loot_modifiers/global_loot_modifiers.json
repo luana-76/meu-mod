@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
-    "survivorauth:garden_loot"
+    "survivorauth:garden_loot",
+    "survivorauth:roupas_clima_loot"
   ]
 }

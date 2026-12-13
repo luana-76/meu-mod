@@ -1,5 +1,7 @@
 package com.survivorauth.config;
 
+import java.util.List;
+
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Configuração do servidor: world/serverconfig/survivorauth-server.toml */
@@ -21,6 +23,20 @@ public final class ServerConfig {
 
     public static final ModConfigSpec.IntValue TURN_CHANCE;
     public static final ModConfigSpec.IntValue TURN_DELAY_SECONDS;
+
+    public static final ModConfigSpec.BooleanValue CARS_ENABLED;
+    public static final ModConfigSpec.IntValue CARS_MAX;
+    public static final ModConfigSpec.IntValue CARS_INTERVAL_SECONDS;
+    public static final ModConfigSpec.IntValue CARS_MIN_DISTANCE;
+    public static final ModConfigSpec.IntValue CARS_MAX_DISTANCE;
+
+    public static final ModConfigSpec.BooleanValue CLOTHES_ENABLED;
+    public static final ModConfigSpec.IntValue CLOTHES_INTERVAL_SECONDS;
+    public static final ModConfigSpec.IntValue CLOTHES_MAX_PER_PLAYER;
+    public static final ModConfigSpec.IntValue CLOTHES_MIN_DISTANCE;
+    public static final ModConfigSpec.IntValue CLOTHES_MAX_DISTANCE;
+
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> SUPER_ADMINS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -71,6 +87,45 @@ public final class ServerConfig {
         TURN_DELAY_SECONDS = b
                 .comment("Segundos entre a mordida e virar zumbi.")
                 .defineInRange("villagerInfection.delaySeconds", 15, 1, 600);
+
+        CARS_ENABLED = b
+                .comment("Carros abandonados pelo mapa (Ultimate Car Mod), quebrados e sem peças, estilo DayZ.")
+                .define("veiculos.ativado", true);
+        CARS_MAX = b
+                .comment("Limite global de carros abandonados no mundo (conta os de chunks descarregados também).")
+                .defineInRange("veiculos.maxCarros", 8, 0, 1000);
+        CARS_INTERVAL_SECONDS = b
+                .comment("De quanto em quanto tempo o servidor tenta criar um carro novo, em segundos.")
+                .defineInRange("veiculos.intervaloSegundos", 300, 5, 86400);
+        CARS_MIN_DISTANCE = b
+                .comment("Distância mínima do jogador sorteado para o carro aparecer, em blocos.")
+                .defineInRange("veiculos.distanciaMin", 48, 16, 512);
+        CARS_MAX_DISTANCE = b
+                .comment("Distância máxima do jogador sorteado para o carro aparecer, em blocos.")
+                .defineInRange("veiculos.distanciaMax", 128, 32, 1024);
+
+        CLOTHES_ENABLED = b
+                .comment("Roupas de frio e calor jogadas pelo mapa (além dos baús e da loja).")
+                .define("roupas.ativado", true);
+        CLOTHES_INTERVAL_SECONDS = b
+                .comment("De quanto em quanto tempo o servidor tenta jogar uma roupa de clima perto de um jogador, em segundos.")
+                .defineInRange("roupas.intervaloSegundos", 90, 5, 86400);
+        CLOTHES_MAX_PER_PLAYER = b
+                .comment("Máximo de roupas de clima já jogadas no chão num raio de 128 blocos do jogador sorteado.",
+                        "Elas não somem sozinhas; quando o limite é atingido, para de jogar novas ali.")
+                .defineInRange("roupas.maxPorJogador", 6, 0, 200);
+        CLOTHES_MIN_DISTANCE = b
+                .comment("Distância mínima do jogador para a roupa aparecer, em blocos.")
+                .defineInRange("roupas.distanciaMin", 24, 8, 512);
+        CLOTHES_MAX_DISTANCE = b
+                .comment("Distância máxima do jogador para a roupa aparecer, em blocos.")
+                .defineInRange("roupas.distanciaMax", 96, 16, 1024);
+
+        SUPER_ADMINS = b
+                .comment("Superadmins: acesso total ao /admin, inclusive criar grupos e dar cargos",
+                        "(como o superadmins.txt do VPP). Nome do jogador ou UUID, ex.: [\"Fulano\", \"0f1e...\"].",
+                        "OP nível 4 também conta como superadmin. Os demais cargos ficam em /admin permissoes.")
+                .defineListAllowEmpty("admin.superAdmins", List.of(), o -> o instanceof String);
 
         SPEC = b.build();
     }

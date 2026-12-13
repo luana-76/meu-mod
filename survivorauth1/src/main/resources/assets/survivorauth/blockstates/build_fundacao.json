@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "stage=0,tier=wood": {
+      "model": "survivorauth:block/build/fundacao_wood_0"
+    },
+    "stage=1,tier=wood": {
+      "model": "survivorauth:block/build/fundacao_wood_1"
+    },
+    "stage=2,tier=wood": {
+      "model": "survivorauth:block/build/fundacao_wood_2"
+    },
+    "stage=3,tier=wood": {
+      "model": "survivorauth:block/build/fundacao_wood_3"
+    },
+    "stage=0,tier=metal": {
+      "model": "survivorauth:block/build/fundacao_metal_0"
+    },
+    "stage=1,tier=metal": {
+      "model": "survivorauth:block/build/fundacao_metal_1"
+    },
+    "stage=2,tier=metal": {
+      "model": "survivorauth:block/build/fundacao_metal_2"
+    },
+    "stage=3,tier=metal": {
+      "model": "survivorauth:block/build/fundacao_metal_3"
+    }
+  }
+}

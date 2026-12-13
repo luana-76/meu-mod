@@ -35,6 +35,13 @@ public final class CraftRegistry {
     public static final DeferredItem<MaterialItem> ROPE = material("corda");
     public static final DeferredItem<MaterialItem> TIED_HANDLE = material("cabo_amarrado");
 
+    // peças RARAS de arma (só saem de loot) e a peça montada. Craft difícil da AK-47 e da M4A1 (TaCZ).
+    public static final DeferredItem<MaterialItem> GUN_BARREL = material("cano_arma");
+    public static final DeferredItem<MaterialItem> GUN_MECHANISM = material("mecanismo_arma");
+    public static final DeferredItem<MaterialItem> STOCK_WOOD = material("coronha_madeira");
+    public static final DeferredItem<MaterialItem> STOCK_TACTICAL = material("coronha_tatica");
+    public static final DeferredItem<MaterialItem> GUN_FRAME = material("conjunto_arma");
+
     // ------------------------------------------------------------------ armas improvisadas
 
     public static final DeferredItem<ImprovisedWeapon> STONE_KNIFE = weapon("faca_pedra", 40, 2, -2.0F);
@@ -49,7 +56,8 @@ public final class CraftRegistry {
                     .icon(() -> new ItemStack(STONE_KNIFE.get()))
                     .displayItems((params, output) -> {
                         for (DeferredItem<? extends Item> item : List.of(STONE, LONG_STICK, SHARP_STICK, RAGS, ROPE,
-                                TIED_HANDLE, STONE_KNIFE, WOOD_SPEAR, KNIFE_SPEAR)) {
+                                TIED_HANDLE, GUN_BARREL, GUN_MECHANISM, STOCK_WOOD, STOCK_TACTICAL, GUN_FRAME,
+                                STONE_KNIFE, WOOD_SPEAR, KNIFE_SPEAR)) {
                             output.accept(item.get());
                         }
                     })

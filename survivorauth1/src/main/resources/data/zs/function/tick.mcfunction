@@ -1,8 +1,7 @@
 execute as @a unless score @s zs_sede matches 0.. run function zs:reset
 # Kit inicial: só quem ainda não recebeu (quem morre mantém a tag e renasce sem nada)
 execute as @a[tag=!zs_kit] run function zs:kit_inicial
-# ZMB-05/06: quem morreu vira zumbi no local da morte (antes de zerar os placares)
-execute as @a[scores={zs_morte=1..}] at @s run function zs:zumbi/morto/criar
+# ZMB-05/06: o zumbi do jogador morto agora é criado pelo mod (com.survivorauth.corpse.InfectedCorpse), com todo o inventário
 execute as @a[scores={zs_morte=1..}] run tag @s add zs_renasc
 execute as @a[scores={zs_morte=1..}] run function zs:reset
 execute as @a[tag=zs_renasc] unless data entity @s {Health:0.0f} run function zs:renascer/ir
@@ -18,3 +17,4 @@ execute as @e[type=#zs:zumbis,tag=!zs_z] run function zs:zumbi/novo
 # ZMB-04: zumbis não queimam. Apaga o fogo visual todo tick (o sol reacende a cada tick; a resistência a fogo já cobre o dano)
 execute as @e[type=#zs:zumbis,tag=zs_z] unless data entity @s {Fire:-1s} run data modify entity @s Fire set value -1s
 execute as @a[scores={zs_larg=1..}] run function zs:hud/larg
+execute as @a[scores={zs_corpo=1..}] run function zs:saude/corpo

@@ -3,7 +3,9 @@
 #   noite no overworld .......... +1  (0,25/s)
 #   bioma frio (neve/montanha) .. +2  (0,5/s); de noite +1 a mais (total 3 = 0,75/s)
 #   molhado ..................... +1 (até 49%) ou +2 (50%+)
-# Proteção (também em quartos): cada peça de couro -1, tocha na mão -8 (cada uma).
+#   inverno (Serene Seasons) .... +1  (0,25/s) no overworld, em qualquer bioma e hora
+# Proteção (também em quartos): cada peça de couro -1, tocha na mão -8 (cada uma),
+# roupas de frio do mod: gorro -1, casaco -3, calças -2, botas -2 (zs:clima/roupas).
 # Se a exposição líquida for > 0 o frio sobe; senão o corpo esquenta (-2/s, ou -4/s com tocha).
 # Ao chegar em 100% leva 1 de dano (meio coração) a cada 3 segundos, em vez de todo segundo.
 scoreboard players set @s zs_tmp 0
@@ -13,6 +15,7 @@ execute if dimension minecraft:overworld if biome ~ ~ ~ #zs:frio run scoreboard 
 execute if dimension minecraft:overworld if score #hora zs_tmp matches 13000..23000 if biome ~ ~ ~ #zs:frio run scoreboard players add @s zs_tmp 1
 execute if score @s zs_molhado matches 1..49 run scoreboard players add @s zs_tmp 1
 execute if score @s zs_molhado matches 50.. run scoreboard players add @s zs_tmp 2
+execute if dimension minecraft:overworld if score #estacao zs_estacao matches 3 run scoreboard players add @s zs_tmp 1
 # proteção: roupas de couro e tocha na mão
 scoreboard players set @s zs_calor 0
 execute if data entity @s Inventory[{Slot:103b,id:"minecraft:leather_helmet"}] run scoreboard players add @s zs_calor 1
@@ -22,6 +25,8 @@ execute if data entity @s Inventory[{Slot:100b,id:"minecraft:leather_boots"}] ru
 execute if data entity @s SelectedItem{id:"minecraft:torch"} run scoreboard players add @s zs_calor 8
 execute if data entity @s Inventory[{Slot:-106b,id:"minecraft:torch"}] run scoreboard players add @s zs_calor 8
 scoreboard players operation @s zs_tmp -= @s zs_calor
+# roupas de frio do mod (gorro, casaco, calças e botas): zs:clima/roupas já calculou zs_rfrio
+scoreboard players operation @s zs_tmp -= @s zs_rfrio
 scoreboard players add @s zs_fq 0
 scoreboard players add @s zs_fd 0
 # esquenta (estas linhas vêm ANTES de subir, porque zs:frio/subir mexe em zs_tmp)

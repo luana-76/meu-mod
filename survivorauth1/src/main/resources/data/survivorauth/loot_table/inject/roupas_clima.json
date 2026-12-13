@@ -1,0 +1,128 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:frio_gorro_la",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:frio_casaco_pele",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:frio_calca_forrada",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:frio_botas_neve",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:calor_chapeu_leve",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:calor_tunica_fresca",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:calor_calca_leve",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:calor_sandalias",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 90
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#zs:frio"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:frio_gorro_la",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:frio_casaco_pele",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:frio_calca_forrada",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:frio_botas_neve",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 30
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:location_check",
+          "predicate": {
+            "biomes": "#zs:quente"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:calor_chapeu_leve",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:calor_tunica_fresca",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:calor_calca_leve",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "survivorauth:calor_sandalias",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 30
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ scoreboard players set @s zs_quente 0
 scoreboard players set @s zs_rad 0
 scoreboard players set @s zs_calor 0
 scoreboard players set @s zs_fq 0
+scoreboard players set @s zs_qq 0
 scoreboard players set @s zs_fd 0
 scoreboard players set @s zs_sangue 0
 scoreboard players set @s zs_morte 0
@@ -12,6 +13,9 @@ scoreboard players set @s zs_usou 0
 scoreboard players set @s zs_infec 0
 scoreboard players set @s zs_horda 0
 scoreboard players set @s zs_perna 0
+scoreboard players set @s zs_braco 0
+scoreboard players set @s zs_cabeca 0
+scoreboard players set @s zs_tronco 0
 scoreboard players set @s zs_molhado 0
 scoreboard players set @s zs_doenca -1
 scoreboard players set @s zs_desm 0

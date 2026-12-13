@@ -8,6 +8,8 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.survivorauth.admin.AdminAccess;
+import com.survivorauth.admin.AdminPerm;
 import com.survivorauth.config.ServerConfig;
 
 import net.minecraft.ChatFormatting;
@@ -40,7 +42,7 @@ public final class VipCommands {
                 })
                 .then(Commands.literal("kit").executes(ctx -> kit(ctx.getSource().getPlayerOrException())))
                 .then(Commands.literal("dar")
-                        .requires(src -> src.hasPermission(3))
+                        .requires(src -> AdminAccess.can(src, AdminPerm.VIP))
                         .then(Commands.argument("jogador", GameProfileArgument.gameProfile())
                                 .then(Commands.argument("nivel", StringArgumentType.word())
                                         .suggests((c, b) -> {
@@ -51,7 +53,7 @@ public final class VipCommands {
                                         .then(Commands.argument("dias", IntegerArgumentType.integer(1, 3650))
                                                 .executes(ctx -> give(ctx, IntegerArgumentType.getInteger(ctx, "dias")))))))
                 .then(Commands.literal("remover")
-                        .requires(src -> src.hasPermission(3))
+                        .requires(src -> AdminAccess.can(src, AdminPerm.VIP))
                         .then(Commands.argument("jogador", GameProfileArgument.gameProfile())
                                 .executes(ctx -> {
                                     VipData data = VipData.get(ctx.getSource().getServer());

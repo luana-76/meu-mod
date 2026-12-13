@@ -231,6 +231,7 @@ public final class CraftEvents {
         float wear = Math.max(wearOf(mainNeed, main), wearOf(offNeed, off));
 
         ItemStack result = recipe.result().get();
+        if (result.isEmpty()) return ItemStack.EMPTY; // ex.: arma TaCZ sem o TaCZ instalado: não gasta nada
         consume(player, mainNeed, main, EquipmentSlot.MAINHAND);
         consume(player, offNeed, off, EquipmentSlot.OFFHAND);
 

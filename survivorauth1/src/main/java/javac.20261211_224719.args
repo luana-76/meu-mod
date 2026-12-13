@@ -1,0 +1,6 @@
+-proc:none
+-d
+../../../../jout
+com/survivorauth/craft/CraftRecipes.java
+com/survivorauth/craft/CraftRegistry.java
+com/survivorauth/craft/CraftEvents.java

@@ -25,7 +25,7 @@
       },
       "minecraft:lore": [
         {
-          "text": "Clique direito para imobilizar a perna",
+          "text": "Clique direito para imobilizar a perna ou o braço",
           "color": "gray",
           "italic": false
         }
